@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDFLocal — Free PDF Tools in Your Browser</title>
+    <meta name="description" content="Merge, split, compress, and edit PDFs for free. Your files never leave your browser. No uploads, no servers, no subscriptions.">
+    <meta property="og:title" content="PDFLocal — Free PDF Tools in Your Browser">
+    <meta property="og:description" content="Merge, split, compress, and edit PDFs. 100% private — files never leave your browser.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='80' height='100' x='10' rx='8' fill='%236366f1'/><text x='50' y='65' text-anchor='middle' fill='white' font-size='28' font-weight='700' font-family='system-ui'>PDF</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="/" class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+            PDFLocal
+        </a>
+        <a href="https://github.com/Thorfinn123123/pdflocal" target="_blank" rel="noopener" class="nav-github">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+        </a>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <h1>Your PDFs never leave your browser</h1>
+            <p class="hero-sub">Merge, split, compress, and edit PDFs &mdash; free, private, no uploads to any server. Ever.</p>
+            <div class="hero-badges">
+                <span class="badge">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    100% Private
+                </span>
+                <span class="badge">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    No Server
+                </span>
+                <span class="badge">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                    Free &amp; Open Source
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tool -->
+    <section class="tool-section" id="tool">
+        <div class="container">
+            <div class="tool-card">
+                <div class="tabs" role="tablist">
+                    <button class="tab active" data-tab="merge" role="tab" aria-selected="true">Merge</button>
+                    <button class="tab" data-tab="split" role="tab" aria-selected="false">Split</button>
+                    <button class="tab" data-tab="compress" role="tab" aria-selected="false">Compress</button>
+                    <button class="tab" data-tab="edit" role="tab" aria-selected="false">Edit</button>
+                </div>
+
+                <!-- Merge Panel -->
+                <div class="panel active" id="panel-merge" role="tabpanel">
+                    <div class="dropzone" id="dropzone-merge">
+                        <svg class="dropzone-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        <p class="dropzone-text">Drop PDF files here or <span class="browse-link">browse</span></p>
+                        <p class="dropzone-hint">Select multiple files to combine into one PDF</p>
+                        <input type="file" multiple accept=".pdf,application/pdf" hidden>
+                    </div>
+                    <div class="file-list" id="files-merge"></div>
+                    <div class="panel-actions" id="actions-merge" hidden>
+                        <button class="btn btn-secondary" id="btn-merge-add">+ Add More</button>
+                        <button class="btn btn-primary" id="btn-merge">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            Merge &amp; Download
+                        </button>
+                    </div>
+                    <div class="progress-bar" id="progress-merge" hidden><div class="progress-fill"></div></div>
+                    <div class="result" id="result-merge"></div>
+                </div>
+
+                <!-- Split Panel -->
+                <div class="panel" id="panel-split" role="tabpanel">
+                    <div class="dropzone" id="dropzone-split">
+                        <svg class="dropzone-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        <p class="dropzone-text">Drop a PDF file here or <span class="browse-link">browse</span></p>
+                        <p class="dropzone-hint">Select pages to extract into a new PDF</p>
+                        <input type="file" accept=".pdf,application/pdf" hidden>
+                    </div>
+                    <div class="split-controls" id="controls-split" hidden>
+                        <div class="range-input-row">
+                            <label for="split-range">Pages:</label>
+                            <input type="text" id="split-range" placeholder="e.g. 1-3, 5, 7-10" class="input">
+                            <button class="btn btn-small" id="btn-split-apply-range">Apply</button>
+                        </div>
+                        <p class="hint">Or click pages below to select them</p>
+                    </div>
+                    <div class="page-grid" id="pages-split"></div>
+                    <div class="panel-actions" id="actions-split" hidden>
+                        <button class="btn btn-secondary" id="btn-split-toggle">Select All</button>
+                        <button class="btn btn-primary" id="btn-split">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            Extract Selected
+                        </button>
+                    </div>
+                    <div class="progress-bar" id="progress-split" hidden><div class="progress-fill"></div></div>
+                    <div class="result" id="result-split"></div>
+                </div>
+
+                <!-- Compress Panel -->
+                <div class="panel" id="panel-compress" role="tabpanel">
+                    <div class="dropzone" id="dropzone-compress">
+                        <svg class="dropzone-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        <p class="dropzone-text">Drop a PDF file here or <span class="browse-link">browse</span></p>
+                        <p class="dropzone-hint">Reduce PDF file size</p>
+                        <input type="file" accept=".pdf,application/pdf" hidden>
+                    </div>
+                    <div class="compress-options" id="options-compress" hidden>
+                        <div class="file-info" id="compress-file-info"></div>
+                        <div class="quality-row">
+                            <span class="quality-label">Compression:</span>
+                            <div class="quality-buttons">
+                                <button class="quality-btn" data-quality="low">Low</button>
+                                <button class="quality-btn active" data-quality="medium">Medium</button>
+                                <button class="quality-btn" data-quality="high">High</button>
+                            </div>
+                        </div>
+                        <p class="hint">Pages are re-rendered as images. Best for scanned documents and image-heavy PDFs.</p>
+                    </div>
+                    <div class="panel-actions" id="actions-compress" hidden>
+                        <button class="btn btn-primary" id="btn-compress">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            Compress &amp; Download
+                        </button>
+                    </div>
+                    <div class="progress-bar" id="progress-compress" hidden><div class="progress-fill"></div></div>
+                    <div class="result" id="result-compress"></div>
+                </div>
+
+                <!-- Edit Panel -->
+                <div class="panel" id="panel-edit" role="tabpanel">
+                    <div class="dropzone" id="dropzone-edit">
+                        <svg class="dropzone-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        <p class="dropzone-text">Drop a PDF file here or <span class="browse-link">browse</span></p>
+                        <p class="dropzone-hint">Rotate or remove pages from your PDF</p>
+                        <input type="file" accept=".pdf,application/pdf" hidden>
+                    </div>
+                    <div class="page-grid" id="pages-edit"></div>
+                    <div class="panel-actions" id="actions-edit" hidden>
+                        <button class="btn btn-primary" id="btn-edit">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            Save &amp; Download
+                        </button>
+                    </div>
+                    <div class="progress-bar" id="progress-edit" hidden><div class="progress-fill"></div></div>
+                    <div class="result" id="result-edit"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features-section">
+        <div class="container">
+            <h2>Everything you need. Nothing you don't.</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="8" height="14" rx="1"/><rect x="14" y="3" width="8" height="18" rx="1"/><path d="M10 14h4"/></svg>
+                    </div>
+                    <h3>Merge PDFs</h3>
+                    <p>Combine multiple PDF files into a single document. Reorder files before merging.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="8" height="18" rx="1"/><rect x="14" y="3" width="8" height="18" rx="1"/><path d="M12 8L14 6"/><path d="M12 8L10 6"/></svg>
+                    </div>
+                    <h3>Split PDF</h3>
+                    <p>Extract specific pages or page ranges. Visual page selector with thumbnails.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                    </div>
+                    <h3>Compress PDF</h3>
+                    <p>Reduce file size for email and sharing. Choose your compression level.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                    </div>
+                    <h3>Edit Pages</h3>
+                    <p>Rotate and remove individual pages. See every page before you save.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    </div>
+                    <h3>100% Private</h3>
+                    <p>Your files are processed entirely in your browser. Zero network requests. Nothing is uploaded anywhere.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3>Free Forever</h3>
+                    <p>Open source, MIT license. No accounts, no limits, no watermarks, no hidden costs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>PDFLocal is free, open source, and always will be.</p>
+            <div class="footer-links">
+                <a href="https://github.com/Thorfinn123123/pdflocal" target="_blank" rel="noopener">GitHub</a>
+                <span class="footer-sep">&middot;</span>
+                <span>MIT License</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
